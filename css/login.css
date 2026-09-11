@@ -1,0 +1,357 @@
+/* =================================
+   TRAVEL EXPLORE - LOGIN PAGE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #17233c;
+}
+
+
+/* =================================
+   LOGIN PAGE
+================================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background: #ffffff;
+}
+
+
+/* =================================
+   LOGIN CARD
+================================= */
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 35px 32px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce2ec;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    animation: loginCard 0.5s ease;
+}
+
+
+/* Animation */
+
+@keyframes loginCard {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.login-header {
+    text-align: center;
+
+    margin-bottom: 28px;
+}
+
+.login-header h1 {
+    font-size: 26px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+
+    color: #17233c;
+}
+
+.login-header p {
+    font-size: 13px;
+
+    color: #687386;
+}
+
+
+/* =================================
+   FORM
+================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #17233c;
+}
+
+
+/* =================================
+   INPUT
+================================= */
+
+.input-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+.input-wrapper input {
+    width: 100%;
+
+    height: 43px;
+
+    padding: 0 42px;
+
+    border: 1px solid #d7dce5;
+
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 12px;
+
+    color: #17233c;
+
+    transition: 0.3s;
+}
+
+.input-wrapper input:focus {
+    border-color: #ff8500;
+
+    box-shadow: 0 0 0 2px rgba(255, 133, 0, 0.12);
+}
+
+.input-wrapper input::placeholder {
+    color: #a0a7b3;
+}
+
+
+/* Input icon */
+
+.input-icon {
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 13px;
+
+    color: #7c8491;
+
+    z-index: 2;
+}
+
+
+/* =================================
+   PASSWORD EYE
+================================= */
+
+.eye-button {
+    position: absolute;
+
+    right: 10px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    padding: 3px;
+}
+
+.eye-button:hover {
+    opacity: 0.7;
+}
+
+
+/* =================================
+   FORGOT PASSWORD
+================================= */
+
+.forgot-row {
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: -3px;
+
+    margin-bottom: 18px;
+}
+
+.forgot-row a {
+    text-decoration: none;
+
+    font-size: 11px;
+
+    color: #1266c5;
+}
+
+.forgot-row a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   LOGIN BUTTON
+================================= */
+
+.login-btn {
+    width: 100%;
+
+    height: 43px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #ff8500;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #e87500;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(255, 133, 0, 0.25);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =================================
+   SIGN UP
+================================= */
+
+.signup {
+    text-align: center;
+
+    margin-top: 17px;
+
+    font-size: 11px;
+
+    color: #687386;
+}
+
+.signup a {
+    margin-left: 3px;
+
+    color: #1266c5;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.signup a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   ERROR
+================================= */
+
+.error {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 10px;
+
+    color: #dc3545;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .login-page {
+        padding: 18px;
+    }
+
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-header h1 {
+        font-size: 24px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .login-card {
+        padding: 24px 18px;
+    }
+
+    .login-header h1 {
+        font-size: 22px;
+    }
+
+    .input-wrapper input {
+        height: 41px;
+    }
+
+    .login-btn {
+        height: 41px;
+    }
+}

@@ -1,0 +1,339 @@
+/* =================================
+   TRAVEL EXPLORE - SIGNUP PAGE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+
+    background: #ffffff;
+
+    color: #17233c;
+
+}
+
+
+/* =================================
+   SIGNUP PAGE
+================================= */
+
+.signup-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+
+}
+
+
+/* =================================
+   SIGNUP CARD
+================================= */
+
+.signup-card {
+
+    width: 100%;
+
+    max-width: 430px;
+
+    padding: 35px 32px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce2ec;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08);
+
+    animation: signupCard 0.5s ease;
+
+}
+
+
+@keyframes signupCard {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.signup-header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.signup-header h1 {
+
+    font-size: 26px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.signup-header p {
+
+    font-size: 13px;
+
+    color: #687386;
+
+}
+
+
+/* =================================
+   FORM
+================================= */
+
+.form-group {
+
+    margin-bottom: 16px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.form-group input {
+
+    width: 100%;
+
+    height: 43px;
+
+    padding: 0 13px;
+
+    border: 1px solid #d7dce5;
+
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 12px;
+
+    transition: 0.3s;
+
+}
+
+
+.form-group input:focus {
+
+    border-color: #ff8500;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 133, 0, 0.12);
+
+}
+
+
+/* =================================
+   PASSWORD
+================================= */
+
+.password-wrapper {
+
+    position: relative;
+
+}
+
+
+.password-wrapper input {
+
+    padding-right: 45px;
+
+}
+
+
+.password-wrapper button {
+
+    position: absolute;
+
+    right: 10px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+
+/* =================================
+   ERROR
+================================= */
+
+.error {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 10px;
+
+    color: #dc3545;
+
+}
+
+
+/* =================================
+   SIGNUP BUTTON
+================================= */
+
+.signup-btn {
+
+    width: 100%;
+
+    height: 43px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #ff8500;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+.signup-btn:hover {
+
+    background: #e87500;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 12px rgba(255, 133, 0, 0.25);
+
+}
+
+
+/* =================================
+   LOGIN LINK
+================================= */
+
+.login-link {
+
+    text-align: center;
+
+    margin-top: 17px;
+
+    font-size: 11px;
+
+    color: #687386;
+
+}
+
+
+.login-link a {
+
+    margin-left: 3px;
+
+    color: #1266c5;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+}
+
+
+.login-link a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    .signup-page {
+
+        padding: 18px;
+
+    }
+
+
+    .signup-card {
+
+        padding: 28px 22px;
+
+    }
+
+
+    .signup-header h1 {
+
+        font-size: 24px;
+
+    }
+
+}

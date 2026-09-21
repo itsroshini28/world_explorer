@@ -1,250 +1,197 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const loginForm =
-        document.getElementById("loginForm");
+    const loginForm = document.getElementById("loginForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
 
-    const email =
-        document.getElementById("email");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
 
-    const password =
-        document.getElementById("password");
-
-    const emailError =
-        document.getElementById("emailError");
-
-    const passwordError =
-        document.getElementById("passwordError");
-
-    const togglePassword =
-        document.getElementById("togglePassword");
-
-    const forgotPassword =
-        document.getElementById("forgotPassword");
-
-    const signupLink =
-        document.getElementById("signupLink");
+    const togglePassword = document.getElementById("togglePassword");
+    const forgotPassword = document.getElementById("forgotPassword");
+    const signupLink = document.getElementById("signupLink");
 
 
-    /* =================================
-       EMAIL VALIDATION
-    ================================= */
+    // ================================
+    // EMAIL VALIDATION
+    // ================================
 
     function isValidEmail(value) {
-
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-            .test(value);
-
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
 
 
-    /* =================================
-       SHOW / HIDE PASSWORD
-    ================================= */
+    // ================================
+    // SHOW / HIDE PASSWORD
+    // ================================
 
-    togglePassword.addEventListener(
-        "click",
-        function () {
+    togglePassword.addEventListener("click", function () {
 
-            if (password.type === "password") {
-
-                password.type = "text";
-
-                togglePassword.textContent = "🙈";
-
-            } else {
-
-                password.type = "password";
-
-                togglePassword.textContent = "👁";
-
-            }
-
+        if (password.type === "password") {
+            password.type = "text";
+            togglePassword.textContent = "🙈";
+        } else {
+            password.type = "password";
+            togglePassword.textContent = "👁";
         }
-    );
+
+    });
 
 
-    /* =================================
-       LOGIN
-    ================================= */
+    // ================================
+    // LOGIN
+    // ================================
 
-    loginForm.addEventListener(
-        "submit",
-        async function (event) {
+    loginForm.addEventListener("submit", async function (event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
+        emailError.textContent = "";
+        passwordError.textContent = "";
 
-            emailError.textContent = "";
+        const emailValue = email.value.trim();
+        const passwordValue = password.value;
 
-            passwordError.textContent = "";
-
-
-            const emailValue =
-                email.value.trim();
-
-            const passwordValue =
-                password.value.trim();
+        let valid = true;
 
 
-            let valid = true;
+        // Email validation
+
+        if (emailValue === "") {
+
+            emailError.textContent =
+                "Please enter your email.";
+
+            valid = false;
+
+        } else if (!isValidEmail(emailValue)) {
+
+            emailError.textContent =
+                "Please enter a valid email.";
+
+            valid = false;
+        }
 
 
-            /* Email validation */
+        // Password validation
 
-            if (emailValue === "") {
+        if (passwordValue === "") {
 
-                emailError.textContent =
-                    "Please enter your email.";
+            passwordError.textContent =
+                "Please enter your password.";
 
-                valid = false;
+            valid = false;
 
-            } else if (!isValidEmail(emailValue)) {
+        } else if (passwordValue.length < 6) {
 
-                emailError.textContent =
-                    "Please enter a valid email.";
+            passwordError.textContent =
+                "Password must contain at least 6 characters.";
 
-                valid = false;
-
-            }
-
-
-            /* Password validation */
-
-            if (passwordValue === "") {
-
-                passwordError.textContent =
-                    "Please enter your password.";
-
-                valid = false;
-
-            } else if (passwordValue.length < 6) {
-
-                passwordError.textContent =
-                    "Password must contain at least 6 characters.";
-
-                valid = false;
-
-            }
+            valid = false;
+        }
 
 
-            if (!valid) {
+        if (!valid) {
+            return;
+        }
+
+
+        // ================================
+        // SEND REQUEST TO BACKEND
+        // ================================
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/login",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email.value.trim(),
+                        password: password.value
+                    })
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            // Login failed
+
+            if (!response.ok) {
+
+                alert(
+                    data.message || "Invalid email or password."
+                );
+
                 return;
             }
 
 
-            /* =================================
-               SEND LOGIN REQUEST TO BACKEND
-            ================================= */
+            // Login successful
 
-            try {
+            localStorage.setItem(
+                "travelExploreToken",
+                data.token
+            );
 
-                const response =
-                    await fetch(
-                        "http://localhost:5000/api/login",
-                        {
-
-                            method: "POST",
-
-                            headers: {
-                                "Content-Type":
-                                    "application/json"
-                            },
-
-                            body: JSON.stringify({
-
-                                email: emailValue,
-
-                                password: passwordValue
-
-                            })
-
-                        }
-                    );
+            localStorage.setItem(
+                "travelExploreUser",
+                JSON.stringify(data.user)
+            );
 
 
-                const data =
-                    await response.json();
+            alert(
+                "Login successful! Welcome to Travel Explore."
+            );
 
 
-                /* Login failed */
-
-                if (!response.ok) {
-
-                    alert(data.message);
-
-                    return;
-
-                }
+            console.log(
+                "Logged in user:",
+                data.user
+            );
 
 
-                /* Login successful */
+            // Redirect
 
-                localStorage.setItem(
-                    "travelExploreToken",
-                    data.token
-                );
+            window.location.href = "../index.html";
 
 
-                localStorage.setItem(
-                    "travelExploreUser",
-                    JSON.stringify(data.user)
-                );
+        } catch (error) {
 
+            console.error(
+                "Login error:",
+                error
+            );
 
-                alert(
-                    "Login successful! Welcome to Travel Explore."
-                );
-
-
-                console.log(
-                    "Logged in user:",
-                    data.user
-                );
-
-
-                /* Redirect */
-
-                window.location.href =
-                    "../index.html";
-
-
-            } catch (error) {
-
-                console.error(
-                    "Login error:",
-                    error
-                );
-
-
-                alert(
-                    "Unable to connect to the server. Please start the backend."
-                );
-
-            }
-
+            alert(
+                "Unable to connect to the server. Please start the backend."
+            );
         }
-    );
+
+    });
 
 
-    /* =================================
-       FORGOT PASSWORD
-    ================================= */
+    // ================================
+    // FORGOT PASSWORD
+    // ================================
 
-    forgotPassword.addEventListener(
-    "click",
-    function (event) {
+    forgotPassword.addEventListener("click", async function (event) {
 
         event.preventDefault();
 
-        const emailValue =
-            email.value.trim();
+        const emailValue = email.value.trim();
 
 
         if (emailValue === "") {
 
-            alert(
-                "Please enter your email first."
-            );
+            alert("Please enter your email first.");
 
             email.focus();
 
@@ -254,9 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!isValidEmail(emailValue)) {
 
-            alert(
-                "Please enter a valid email."
-            );
+            alert("Please enter a valid email.");
 
             email.focus();
 
@@ -264,41 +209,34 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        fetch(
-            "http://localhost:5000/api/forgot-password",
-            {
+        try {
 
-                method: "POST",
+            const response = await fetch(
+                "http://localhost:5000/api/forgot-password",
+                {
+                    method: "POST",
 
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
-                body: JSON.stringify({
-                    email: emailValue
-                })
+                    body: JSON.stringify({
+                        email: emailValue
+                    })
+                }
+            );
 
-            }
-        )
-        .then(response => response.json())
 
-        .then(data => {
+            const data = await response.json();
+
 
             if (!data.success) {
 
                 alert(data.message);
 
                 return;
-
             }
 
-
-            /*
-             * DEMO ONLY:
-             * Normally the token would be sent
-             * to the user's email.
-             */
 
             alert(
                 "Reset token generated.\n\n" +
@@ -307,47 +245,33 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
 
-            /*
-             * Open reset page with token
-             */
-
             window.location.href =
                 "reset-password.html?token=" +
-                encodeURIComponent(
-                    data.resetToken
-                );
+                encodeURIComponent(data.resetToken);
 
-        })
 
-        .catch(error => {
+        } catch (error) {
 
             console.error(error);
 
             alert(
                 "Unable to connect to the server."
             );
-
-        });
-
-    }
-);
-
-
-    /* =================================
-       SIGN UP
-    ================================= */
-
-    signupLink.addEventListener(
-        "click",
-        function (event) {
-
-            event.preventDefault();
-
-            alert(
-                "Sign up page will be added soon."
-            );
-
         }
-    );
+
+    });
+
+
+    // ================================
+    // SIGN UP
+    // ================================
+
+    signupLink.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        window.location.href = "signup.html";
+
+    });
 
 });

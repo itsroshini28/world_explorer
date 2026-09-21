@@ -21,6 +21,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const confirmError =
         document.getElementById("confirmError");
 
+    const tokenFromUrl =
+        new URLSearchParams(window.location.search).get("token");
+
+    if (tokenFromUrl) {
+        token.value = tokenFromUrl;
+    }
+
 
     form.addEventListener(
         "submit",
